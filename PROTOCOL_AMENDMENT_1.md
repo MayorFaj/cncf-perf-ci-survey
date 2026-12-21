@@ -75,14 +75,21 @@ Each branch is cloned at a recorded commit. A **series** is one metric of one be
 3. A **fixed threshold** set at 1.5 times the median of the first 10 points, as a stand-in for a hand-set limit.
 4. A **windowed statistical test**: one-sided Mann-Whitney U test of the latest 5 points against the previous 20, at alpha 0.01.
 5. **Change point detection** with E-divisive means, using the open-source Hunter or Apache Otava implementation with default settings, run as new points arrive.
+6. **Binary segmentation (BinSeg)**, the best and most robust method in the 2026 comparison of 12 change point methods by Costa et al. (arXiv:2610.09023), using the `ruptures` library with its default cost and a penalty fixed before the replay.
+7. **The Mozilla Perfherder rule**: alert when a Student's t statistic between the windows before and after a point exceeds 7 and the change exceeds 2% (Besbes et al., arXiv:2606.18377).
+
+Tool versions (github-action-benchmark, Apache Otava, ruptures) are pinned and recorded before the replay runs. Rule 1 is included as the common default, although it can only fire when a result is at least twice the previous one, so it cannot detect any of the injected sizes by construction. This is reported as an analytical result, with the replay as a check.
 
 **Measures.**
 
 - Detection rate: share of injections flagged within 10 points after the injection.
 - Detection delay: points between injection and first flag.
 - False alarms: flags per 100 points on the **original, uninjected** series.
+- F1 with a matching margin of 1 and of 5 points, following Costa et al. (2026) and Besbes et al. (2026).
 
-**Primary outcome**, declared in advance: detection rate at the **10% and 25%** sizes for rules 1 and 5. All other comparisons are secondary.
+**Primary outcome**, declared in advance: detection rate at the **10% and 25%** sizes for rules 5 and 6, compared with rule 2. All other comparisons are secondary.
+
+**Moderators.** Results are reported by series length and by coefficient of variation, because both studies above found that series length strongly affects change point accuracy.
 
 **Real changes (exploratory).** Flags raised on original series by any rule are checked against commits and issues near that point; confirmed changes are reported as examples, not used to tune any rule.
 
@@ -114,6 +121,6 @@ The kgateway example is the author's own data and is also the subject of a compa
 - March 2027: analysis and writing.
 - April 2027: review by one or two external readers; replication package archived; submission to Empirical Software Engineering, with an arXiv preprint.
 
-## 12. Deviations from this amendment
+## 12. Changes to this amendment
 
-None yet.
+- 17 December 2026, before any RQ5 data were collected: rules 6 and 7, the F1 measures and the moderators were added after a documented literature search found two 2026 comparisons of change point methods. The primary outcome was moved from rule 1 to rules 5 and 6, because rule 1 cannot detect the injected sizes by construction.
