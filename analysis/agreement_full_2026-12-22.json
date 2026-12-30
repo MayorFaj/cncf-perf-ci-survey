@@ -1,0 +1,138 @@
+{
+ "seed": 20261217,
+ "resamples": 2000,
+ "results": [
+  {
+   "comparison": "project outcome",
+   "n": 77,
+   "same": 60,
+   "agreement": 0.779,
+   "weights": "none",
+   "kappa": 0.707,
+   "ci95": [
+    0.57,
+    0.82
+   ]
+  },
+  {
+   "comparison": "project outcome",
+   "n": 77,
+   "same": 60,
+   "agreement": 0.779,
+   "weights": "linear",
+   "kappa": 0.85,
+   "ci95": [
+    0.76,
+    0.91
+   ]
+  },
+  {
+   "comparison": "project outcome",
+   "n": 77,
+   "same": 60,
+   "agreement": 0.779,
+   "weights": "quadratic",
+   "kappa": 0.934,
+   "ci95": [
+    0.88,
+    0.97
+   ]
+  },
+  {
+   "comparison": "project outcome, without projects named in codebook examples",
+   "n": 64,
+   "same": 49,
+   "agreement": 0.766,
+   "weights": "none",
+   "kappa": 0.672,
+   "ci95": [
+    0.51,
+    0.8
+   ]
+  },
+  {
+   "comparison": "project outcome, without projects named in codebook examples",
+   "n": 64,
+   "same": 49,
+   "agreement": 0.766,
+   "weights": "linear",
+   "kappa": 0.818,
+   "ci95": [
+    0.7,
+    0.9
+   ]
+  },
+  {
+   "comparison": "test_kind",
+   "n": 67,
+   "same": 57,
+   "agreement": 0.851,
+   "weights": "none",
+   "kappa": 0.762,
+   "ci95": [
+    0.63,
+    0.88
+   ]
+  },
+  {
+   "comparison": "trigger",
+   "n": 67,
+   "same": 61,
+   "agreement": 0.91,
+   "weights": "none",
+   "kappa": 0.896,
+   "ci95": [
+    0.81,
+    0.96
+   ]
+  },
+  {
+   "comparison": "infrastructure",
+   "n": 67,
+   "same": 59,
+   "agreement": 0.881,
+   "weights": "none",
+   "kappa": 0.827,
+   "ci95": [
+    0.71,
+    0.93
+   ]
+  },
+  {
+   "comparison": "decision",
+   "n": 67,
+   "same": 55,
+   "agreement": 0.821,
+   "weights": "none",
+   "kappa": 0.716,
+   "ci95": [
+    0.57,
+    0.85
+   ]
+  },
+  {
+   "comparison": "persistence",
+   "n": 67,
+   "same": 59,
+   "agreement": 0.881,
+   "weights": "none",
+   "kappa": 0.853,
+   "ci95": [
+    0.76,
+    0.93
+   ]
+  },
+  {
+   "comparison": "infrastructure, Prow counted as cloud cluster",
+   "n": 67,
+   "same": 64,
+   "agreement": 0.955,
+   "weights": "none",
+   "kappa": 0.933,
+   "ci95": [
+    0.84,
+    1.0
+   ]
+  }
+ ]
+}

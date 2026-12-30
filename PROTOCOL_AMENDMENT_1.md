@@ -124,3 +124,13 @@ The kgateway example is the author's own data and is also the subject of a compa
 ## 12. Changes to this amendment
 
 - 17 December 2026, before any RQ5 data were collected: rules 6 and 7, the F1 measures and the moderators were added after a documented literature search found two 2026 comparisons of change point methods. The primary outcome was moved from rule 1 to rules 5 and 6, because rule 1 cannot detect the injected sizes by construction.
+- 22 December 2026, full double coding (Section 3), completed earlier than planned:
+  - The second coder coded all 67 workflows and all 77 projects from a pack with blank sheets, the pinned commits and the codebook. The table of decided cases was removed, but some rules in that codebook copy still named projects as examples, so the coder was not fully blind to those cases. Agreement is also reported without the projects named there.
+  - The second coder is a DevOps engineer. He is not the senior platform engineer who re-coded the 16-project sample in October 2026, so two different people have now checked the first coding.
+  - The second coder reports about five evenings of work, no access to the study repository, the archive or the first coding, and that he made every coding decision himself. He used AI only to write Bash and Python scripts for retrieving, searching and checking files.
+  - AI assistance was also used on the first coder's side to compute agreement, check disputed items against the pinned sources and suggest resolutions. The final values were decided by the two coders in writing.
+  - Rules added at reconciliation are listed in `CODEBOOK.md`. They were agreed after both codings, so agreement is computed from the sheets as first returned.
+  - Two projects, CoreDNS and Harbor, became automated without a row among the 67 workflows. Rows W68 and W69 were added and are not double coded.
+  - Five test kinds and decisions on which both coders had agreed were changed so that the new rules apply everywhere (W08, W24, W26, W39, W59).
+  - The second coder also collected run history from the public GitHub Actions API as a separate check. It covers 25 July to 23 October 2026, 21:40 UTC; the first collection ran to 23:21 UTC on 23 October. The activity-adjusted outcome uses the first collection, plus the second coder's finding of no runs for Harbor.
+  - Seven of the 30 projects first coded none had been questioned by the second coder; six changed. The planned recall check (Section 4) is still to be done on projects that remain none.

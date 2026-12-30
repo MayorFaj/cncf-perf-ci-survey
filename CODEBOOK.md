@@ -68,3 +68,18 @@ Go `Benchmark` functions alone, without a target, script or documentation that t
 | OPA | Nightly history is compared statistically on a dashboard; the per-push workflow alerts against the commit before the push | Top level: persisted history plus an automatic alerting comparison |
 | Kubescape | `helm-charts` triggers a workflow in a vendor repository whose results are not visible | Recorded with decision and persistence "unknown"; does not raise the project outcome |
 | Envoy, Falco | Strong practice exists only in repositories outside the defined set | Main outcome from the defined set; sensitivity column shows the alternative |
+
+## Rules added at reconciliation (22 December 2026)
+
+These rules were agreed by both coders after the full double coding, to settle cases the codebook left open. They apply to every project and workflow. Agreement is reported from the coding before these rules. Where a rule conflicts with the table above, the rule applies (Flux and Harbor).
+
+- **Rule A, separate repositories.** A benchmark in a separate CI or benchmark repository counts as automated if no person has to start it, even when it only runs on changes to that repository. The trigger is noted, because such a run does not test changes to the main project (CoreDNS, Flux, Harbor).
+- **Rule B, pipeline files.** A Jenkins, Tekton or similar pipeline file counts as manual/ad hoc unless there is evidence of an available CI trigger. Such files show how a test could run, not that anyone can start it in CI (KServe, Jaeger). A documented on-request CI job counts as on demand (CRI-O).
+- **Rule C, micro-benchmark or component/load.** A micro-benchmark measures functions or library calls directly. A test that drives a running service or the full program is component/load, whatever tool does the timing.
+- **Rule D, component/load or cluster scale.** Cluster scale means the behaviour of a whole cluster at a defined scale or across scale points; simulated members count. Load on one service is component/load, even when it runs in a cluster.
+- **Visible numbers.** A timing test whose output is suppressed does not count, because no person or check can see the numbers (Jaeger UI).
+- **Functional checks.** Time limits or latency records that only show that an operation does not block are functional checks, not performance tests (Prometheus Alertmanager, Kubeflow Pipelines migration guide). A tool's test of its own benchmark harness is also excluded (Envoy Nighthawk).
+- **Memory checks inside ordinary unit tests** are not counted. Neither coder searched for them in every project, so counting the few that were found would bias the comparison (TiKV PD).
+- **Comparisons that alert.** A comparison that comments, alerts or fails the run is coded as baseline/history comparison with alert, and any statistical method is recorded in the notes.
+- **Limits that do not fail the run** are coded as none (Knative, KEDA).
+- **Dispatchers.** A workflow that only starts a test elsewhere, with no visible result, keeps its row but is not counted as a performance test (Kubescape W58).
